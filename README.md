@@ -2,6 +2,8 @@
 
 A morning operations page for eight services. Start with the latest date in the [usage dataset](https://hiring.id8devhub.com/datasets/service-usage.json), rank services by error rate, then select one to inspect its daily history. The included snapshot spans 1–30 October 2026.
 
+Live deployment: [id8nxt-one.vercel.app](https://id8nxt-one.vercel.app/)
+
 ## Run locally
 
 Use Python 3.11+ and Node.js 22.12+ with npm. Verified on Windows with Python 3.14.3, Node 24.14.0 and npm 11.9.0. Run from the repository root.
