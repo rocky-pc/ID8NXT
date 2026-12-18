@@ -11,13 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "service-usage.json"
 
 
+def _ensure_dataset():
+    if not hasattr(app.state, "dataset"):
+        try:
+            app.state.dataset = load(SOURCE)
+        except (OSError, ValueError, RecursionError):
+            # Keep the shell reachable so the reviewer can see the failure.
+            app.state.dataset = None
+    return app.state.dataset
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    try:
-        app.state.dataset = load(SOURCE)
-    except (OSError, ValueError, RecursionError):
-        # Keep the shell reachable so the reviewer can see the failure.
-        app.state.dataset = None
+    _ensure_dataset()
     yield
 
 
@@ -26,7 +32,7 @@ app = FastAPI(lifespan=lifespan)
 
 @app.get("/api/dashboard")
 def overview(service: str | None = Query(None, min_length=1, max_length=100)) -> Dashboard:
-    data = app.state.dataset
+    data = _ensure_dataset()
     if data is None:
         raise HTTPException(503, "Usage data unavailable. Check the dataset and restart the server.")
     if service is not None:

@@ -1,0 +1,6 @@
+.venv/
+.tmp/
+.npm/
+.pytest_cache/
+frontend/node_modules/
+__pycache__/

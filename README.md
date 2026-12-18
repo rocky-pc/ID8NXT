@@ -71,4 +71,4 @@ Cross-checks for 30 October gave 1,693,167 requests, 12,884 errors, 0.76% and a 
 
 For n fixed-width records, k services and d observed dates, hash-based validation and grouping take expected O(n), plus O(d log d) for chronological order. Checking a single missing date scans the date set only for services with d−1 observed dates. Storage is O(n + k + d) including diagnostics. Per request, aggregation and comparison take O(m + d) for m selected records, plus O(k log k) for ordering services. Temporary space is O(m + d + k), excluding serialized issue text. The browser sorts the snapshot by error rate.
 
-History covers observed dates only. A day missing from every service would be invisible in the table. A useful follow-up would generate a calendar for the observed range and explicitly mark such gaps.
+History covers observed dates only. A day missing from every service would be invisible in the table. A useful follow-up would generate a calendar for the observed range and explicitly mark such gaps. Date-range filtering and separate text search were intentionally deferred to keep the morning overview focused on the core workflow and service filter.
